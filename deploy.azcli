@@ -1,0 +1,34 @@
+appServicePlan=fab-dataagent-node-asp-esus
+ResourceGroup=rg-fabric-esus
+Location=eastus
+FrontendAppName=fab-dataagent-frontend
+BackendAppName=fab-dataagent-backend
+
+
+az appservice plan create --name $appServicePlan --resource-group $ResourceGroup --location $Location --sku B1
+
+
+# Create Frontend Web App (Node.js)
+Write-Host "Creating Frontend Web App..." -ForegroundColor Yellow
+az webapp create --resource-group $ResourceGroup --plan $appServicePlan --name $FrontendAppName --runtime "NODE:20-lts"
+
+# Create Backend Web App (Python)
+Write-Host "Creating Backend Web App..." -ForegroundColor Yellow
+az webapp create --resource-group $ResourceGroup --plan $appServicePlan --name $BackendAppName --runtime "PYTHON:3.11"
+
+az webapp config appsettings set --resource-group $ResourceGroup --name $FrontendAppName --settings \
+    NODE_ENV=production \
+    BACKEND_URL="https://$BackendAppName.azurewebsites.net" \
+    NEXT_PUBLIC_API_URL="https://$BackendAppName.azurewebsites.net"
+
+
+az webapp config appsettings set --resource-group $env:ResourceGroup --name $env:BackendAppName --settings 
+    TENANT_ID=$env:TENANT_ID \
+    DATA_AGENT_URL=$env:DATA_AGENT_URL \
+    PROJECT_ENDPOINT_MULTI_AGENT_CHARTER=$env:PROJECT_ENDPOINT_MULTI_AGENT_CHARTER \
+    MODEL_ROUTER_ENDPOINT=$env:MODEL_ROUTER_ENDPOINT \
+    AZURE_OPENAI_ENDPOINT=$env:AZURE_OPENAI_ENDPOINT \
+    MODEL_DEPLOYMENT_NAME=$env:MODEL_DEPLOYMENT_NAME \
+    LANGUAGE_KEY=$env:LANGUAGE_KEY \
+    LANGUAGE_ENDPOINT=$env:LANGUAGE_ENDPOINT \
+    APPLICATIONINSIGHTS_CONNECTION_STRING="$env:APPLICATIONINSIGHTS_CONNECTION_STRING"
