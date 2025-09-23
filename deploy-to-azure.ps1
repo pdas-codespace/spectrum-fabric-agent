@@ -106,9 +106,9 @@ Compress-Archive -Path @(
     "next.config.mjs",
     "postcss.config.mjs",
     "tailwind.config.js",
+    "tsconfig.json",
     "server.js", 
-    "web.config", 
-    ".env"
+    "web.config"
 ) -DestinationPath frontend.zip -Force
 az webapp deploy --resource-group $ResourceGroup --name $FrontendAppName --src-path frontend.zip
 Remove-Item frontend.zip
