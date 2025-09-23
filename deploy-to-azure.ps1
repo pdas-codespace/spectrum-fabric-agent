@@ -38,11 +38,11 @@ az group create --name $ResourceGroup --location $Location
 $appServicePlan = "$ResourceGroup-plan"
 Write-Host "Creating App Service Plan..." -ForegroundColor Yellow
 
-appServicePlan=fab-dataagent-node-asp-esus
-ResourceGroup=rg-fabric-esus
-Location=eastus
-FrontendAppName=fab-dataagent-frontend
-BackendAppName=fab-dataagent-backend
+#appServicePlan=fab-dataagent-node-asp-esus
+#ResourceGroup=rg-fabric-esus
+#Location=eastus
+#FrontendAppName=fab-dataagent-frontend
+#BackendAppName=fab-dataagent-backend
 
 az appservice plan create --name $appServicePlan --resource-group $ResourceGroup --location $Location --sku B1
 
